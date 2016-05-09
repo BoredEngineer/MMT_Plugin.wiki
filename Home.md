@@ -2,16 +2,16 @@
 
 As of now, custom physics during sub stepping can be run only on classes inherited from MMTPawn.
 Just as you make you own pawn from default pawn: right click in content browser -> Blueprint Class -> then type "MMTPawn" in search field -> press "select":
-![](https://www.dropbox.com/s/0yemiju0gkz6hju/MMTPawn.JPG?dl=0)
+![](https://cloud.githubusercontent.com/assets/15366114/15113045/3c13a232-15f2-11e6-902d-d00813ac4c0c.JPG)
 
 Inside of you new blueprint you can find a new custom event "MMT Physics Tick":
-[ATTACH=CONFIG]76958[/ATTACH]
+![](https://cloud.githubusercontent.com/assets/15366114/15113071/6a03c21c-15f2-11e6-8793-fc4a592cf239.JPG)
 This event will fire every time when physics update is initiated, including during sub-stepping. Substep Delta Time that it provides works both during sub stepping and when it's switched off. Any physics calculations that you want to run during sub-stepping should be called from this event only.
 
 [b]IMPORTANT[/b]
 Physics calculations are running in a parallel thread and when sub-stepping is enabled you shouldn't try to call any nodes such as DrawDebugxxx, PringString and etc. as it will crash the engine. If you want to draw some debug information you can write it into an array and display during normal Tick event, or temporary disable physics sub-stepping.
 If you want to use custom SceneComponent to run physics calculations then make sure that it's TickGroup is set to Pre-Physics:
-[ATTACH=CONFIG]76965[/ATTACH]
+![](https://cloud.githubusercontent.com/assets/15366114/15113076/6e9aa6d8-15f2-11e6-8adc-9630c60ae6b6.JPG)
 Visual update of your components, such as animations, rotations, movement and etc. should be done in a normal Tick event, leave MMT Physics Tick for custom AddForce calls.
 
 [B]0lento's Three Rules:[/B]
@@ -26,10 +26,7 @@ StayUpRight pawn has example of how to deal with relative positions. There is a 
 
 [b]Physics sub-stepping "friendly" functions[/b]
 Nodes such as GetWorldLocation, GetSocketTransform and etc. are not updated during physics sub-stepping, they are updated only after all sequential sub-steps are complete, so if an object is moving during sub-stepping, nodes such as GetWorldLocation will be returning the same old value, which object had before current physics update. Such nodes are necessary for custom physics calculations and this plugin provides a number of replacement functions which give you up to date information during sub-stepping:
-[ATTACH=CONFIG]76959[/ATTACH]
-I'll be adding more nodes in feature updates. The obvious one which are missing: AddTorque, GetPhysicsLinearVelocity, GetPhysicsAngularVelocity, GetPhysicsVelocityAtPoint
-If you need more nodes, please post suggestion here, most of them can be easily added.
-
+![](https://cloud.githubusercontent.com/assets/15366114/15113078/72758e58-15f2-11e6-9b66-817248c8dba6.JPG)
 
 
 [b]Testing physics[/b]
@@ -39,8 +36,8 @@ To return your rendering to normal FPS, execute "t.maxFPS -1".
 
 [b]Note on packaging[/b]
 In 4.10 and earlier versions we can't package blueprint only project with custom plugins, you have to convert it into c++ project, so UE4 can link plugin library. This is very easy to do. You just need to install Visual Studio 2015 community edition and add an empty C++ class into your project, directly from the editor. 
-For example, to package MMT_Content (bluepring only project) for executable, I simply do this:
-1) Clone project in luncher
+For example, to package MMT_Content (blueprint only project) for executable, I simply do this:
+1) Clone project in launcher
 2) Open it in editor
 3) Add an empty c++ class and wait for editor to open visual studio and re-compile everything
 4) Now just package as usual
