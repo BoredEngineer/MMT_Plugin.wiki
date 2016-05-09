@@ -1,5 +1,5 @@
 # Using Machinery Modeling Toolkit on your own #
-This guide is for using bare-bone C++ plugin, if you are interested in using content examples refer to this wiki:
+This guide is for using bare-bone C++ plugin, if you are interested in using **MMT content** examples refer to this wiki:
 https://github.com/BoredEngineer/MMT_Content/wiki
 
 
