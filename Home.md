@@ -1,5 +1,9 @@
 # Using Machinery Modeling Toolkit on your own #
 
+If you are interested in using content examples refer to this wiki:
+https://github.com/BoredEngineer/MMT_Content/wiki
+
+
 As of now, custom physics during sub stepping can be run only on classes inherited from MMTPawn.
 Just as you make you own pawn from default pawn: right click in content browser -> Blueprint Class -> then type "MMTPawn" in search field -> press "select":
 ![](https://cloud.githubusercontent.com/assets/15366114/15113045/3c13a232-15f2-11e6-902d-d00813ac4c0c.JPG)
