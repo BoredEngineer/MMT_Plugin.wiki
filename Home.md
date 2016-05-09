@@ -2,7 +2,7 @@
 
 As of now, custom physics during sub stepping can be run only on classes inherited from MMTPawn.
 Just as you make you own pawn from default pawn: right click in content browser -> Blueprint Class -> then type "MMTPawn" in search field -> press "select":
-![](http://www.dropbox.com/s/0yemiju0gkz6hju/MMTPawn.JPG)
+![](https://www.dropbox.com/s/0yemiju0gkz6hju/MMTPawn.JPG?dl=0)
 
 Inside of you new blueprint you can find a new custom event "MMT Physics Tick":
 [ATTACH=CONFIG]76958[/ATTACH]
